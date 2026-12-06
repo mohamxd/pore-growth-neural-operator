@@ -13,9 +13,9 @@ The framework combines:
 
 ## Dataset and Evaluation
 
-The framework is developed using 75 pore-scale calcite precipitation simulations covering five initial grain geometries and 15 Péclet–Damköhler combinations.
+The framework is developed using 75 pore-scale calcite precipitation simulations covering five initial grain geometries and 15 Péclet-Damköhler combinations.
 
-Evaluation includes temporal extrapolation, held-out Pe–Da combinations, and unseen grain geometries.
+Evaluation includes temporal extrapolation, held-out Pe-Da combinations, and unseen grain geometries.
 
 ## Requirements
 
