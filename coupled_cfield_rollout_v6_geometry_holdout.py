@@ -1,57 +1,14 @@
 #!/usr/bin/env python3
 """
-coupled_cfield_rollout_v6_geometry_holdout.py
-
-V6 physics-structured coupled surrogate for reactive surface evolution.
 
 Geometry-holdout experiment
 ---------------------------
 - Build one shared cache from ALL five geometries and all 15 Pe-Da cases.
 - Train on four geometries and exclude the requested holdout completely.
 - Evaluate autonomous rollout only on the unseen geometry over td=0..4000.
-- This experiment does not test time extrapolation.
 
-V6 keeps the V5 physics structure and adds
-------------------------------
-1. Explicit flow operator:
-       current geometry + Pe -> Ux(x,y), Uy(x,y)
-   so Pe acts through transport instead of only as a generic latent condition.
 
-2. Solver-based local growth target:
-       vn_target = (cellMotionU . n) * vtk_time_scale / mean_initial_radius
-   extracted from reactive_surface.vtp. The raw-topology diagnostic showed this
-   matches geometry-derived interface normal velocity with corr~0.998 and R2~0.996.
-
-3. Nonlocal boundary-competition interface law:
-       close-to-surface internal C/U + coverage + curvature/orientation
-       + Pe/Da + whole-boundary self-attention -> vn
-   Each asperity can compare itself with competing upstream peaks, while the
-   network still receives no geometry identity/template.
-
-4. Physical regime separation:
-   - Pe primarily conditions the flow operator.
-   - Da and Da/Pe condition the reaction/interface operator.
-   - Predicted U and C carry the local geometry-dependent physics.
-
-5. Real coverage/chi from reactive_surface.vtp is used as a dynamic state.
-
-6. Geometry is updated only through local normal velocity:
-       x_next = x + vn * nx * dt
-       y_next = y + vn * ny * dt
-   followed by periodic angular reparameterization.
-
-7. Concentration transition uses current/next predicted flow fields, current/next
-   geometry, Pe/Da/DaPe, and coverage.
-
-8. V6 keeps the 20-td coupled step, but the major change is not timestep.
-   Growth features now use the trusted internal.vtu C/U at 0.01/0.02/0.04 r0,
-   add fluid-validity and boundary-relative competition features, and apply
-   global boundary attention before predicting vn.
-
-9. reactive_surface.vtp C is explicitly excluded. The simulation author
-   confirmed it is a solver working value, not physical concentration.
-
-Expected data layout
+Data layout
 --------------------
 data_root/
   affine|similar|sinusoidal|sphere|triangle/
